@@ -99,11 +99,10 @@ def _hf(sub: str, fname: str, repo: str, repo_file: str, min_size: int) -> bool:
             resume_download=True,
         )
         p = Path(path)
-        if p.name != fname:
-            target = d / fname
-            if target.exists():
-                target.unlink()
-            p.rename(target)
+        if p.resolve() != dst.resolve():
+            if dst.exists():
+                dst.unlink()
+            p.rename(dst)
         print(f"[hf] OK {dst.stat().st_size / 1e9:.2f} GB", flush=True)
         return True
     except Exception as e:

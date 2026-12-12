@@ -37,12 +37,15 @@ RUN pip install runpod==1.7.7
 # InsightFace for PuLID face analysis
 RUN pip install --no-cache-dir --no-deps onnxruntime-gpu==1.19.2 insightface==0.7.3 || true
 
-# PuLID deps (albumentations is pulled by insightface.app.mask_renderer)
+# PuLID deps (albumentations is pulled by insightface.app.mask_renderer;
+# facenet_pytorch is imported by lldacing's pulidflux.py)
 RUN pip install --no-cache-dir \
       facexlib \
       scikit-image \
       hf_transfer \
-      albumentations
+      albumentations \
+      facenet_pytorch \
+      timm
 
 # huggingface_hub version pin (compat with transformers 5.x)
 RUN pip install --no-cache-dir --upgrade 'huggingface_hub>=2.4,<3'
