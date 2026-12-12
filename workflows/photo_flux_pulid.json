@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "description": "Chroma v50 (NSFW Flux) + PuLID face identity. Pilot workflow.",
+    "description": "Flux-dev fp8 + PuLID face identity. Pilot workflow.",
     "placeholders": [
       "PROMPT",
       "NEGATIVE_PROMPT",
@@ -14,8 +14,8 @@
   "10": {
     "class_type": "UNETLoader",
     "inputs": {
-      "unet_name": "chroma-unlocked-v50.safetensors",
-      "weight_dtype": "default"
+      "unet_name": "flux1-dev-fp8.safetensors",
+      "weight_dtype": "fp8_e4m3fn"
     }
   },
   "11": {
@@ -23,7 +23,7 @@
     "inputs": {
       "clip_name1": "t5xxl_fp8_e4m3fn.safetensors",
       "clip_name2": "clip_l.safetensors",
-      "type": "chroma"
+      "type": "flux"
     }
   },
   "12": {
@@ -81,6 +81,13 @@
       "text": "cartoon, anime, illustration, painting, drawing, 3d, cgi, art, sketch, bad anatomy, bad hands, extra fingers, six fingers, deformed, blurry, low quality, text, watermark, {NEGATIVE_PROMPT}"
     }
   },
+  "42": {
+    "class_type": "FluxGuidance",
+    "inputs": {
+      "conditioning": ["40", 0],
+      "guidance": "{CFG}"
+    }
+  },
   "50": {
     "class_type": "EmptySD3LatentImage",
     "inputs": {
@@ -93,14 +100,14 @@
     "class_type": "KSampler",
     "inputs": {
       "model": ["30", 0],
-      "positive": ["40", 0],
+      "positive": ["42", 0],
       "negative": ["41", 0],
       "latent_image": ["50", 0],
       "seed": "{SEED}",
       "steps": "{STEPS}",
-      "cfg": "{CFG}",
+      "cfg": 1.0,
       "sampler_name": "euler",
-      "scheduler": "beta",
+      "scheduler": "simple",
       "denoise": 1.0
     }
   },

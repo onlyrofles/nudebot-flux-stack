@@ -1,10 +1,10 @@
 """
-Download Flux + PuLID + Chroma models to /runpod-volume at first boot.
+Download Flux-dev + PuLID models to /runpod-volume at first boot.
 Skips files that already exist. Uses hf_transfer for multi-stream download.
 
 Total: ~20 GB.
 
-  - unet/chroma-unlocked-v50.safetensors       ~8.9 GB (Chroma NSFW Flux variant, Apache 2.0)
+  - unet/flux1-dev-fp8.safetensors             ~11.9 GB (Flux-dev fp8, Kijai repack)
   - clip/t5xxl_fp8_e4m3fn.safetensors          ~4.9 GB (Flux T5 text encoder, fp8)
   - clip/clip_l.safetensors                    ~250 MB (Flux CLIP-L)
   - vae/ae.safetensors                         ~335 MB (Flux VAE)
@@ -31,13 +31,13 @@ HF_TOKEN = os.environ.get("HF_TOKEN", "").strip() or None
 
 # (subdir, filename_local, repo_id, repo_file, expected_min_size)
 HF_FILES: list[tuple[str, str, str, str, int]] = [
-    # Chroma v50 — community NSFW Flux variant, Apache 2.0
+    # Flux-dev fp8 — Kijai repack, not gated, works with PuLID-Flux
     (
         "unet",
-        "chroma-unlocked-v50.safetensors",
-        "lodestones/Chroma",
-        "chroma-unlocked-v50.safetensors",
-        8_000_000_000,
+        "flux1-dev-fp8.safetensors",
+        "Kijai/flux-fp8",
+        "flux1-dev-fp8.safetensors",
+        10_000_000_000,
     ),
     # Flux text encoders (shared with Chroma)
     (
