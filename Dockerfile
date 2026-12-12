@@ -23,7 +23,7 @@ RUN git clone --depth 1 --branch "${COMFY_REF}" https://github.com/comfyanonymou
 # Custom nodes: PuLID-Flux Enhanced (face identity for Flux)
 WORKDIR ${COMFY_HOME}/custom_nodes
 RUN git clone --depth 1 https://github.com/ltdrdata/ComfyUI-Manager ComfyUI-Manager \
- && git clone --depth 1 https://github.com/balazik/ComfyUI-PuLID-Flux-Enhanced ComfyUI-PuLID-Flux-Enhanced \
+ && git clone --depth 1 https://github.com/lldacing/ComfyUI_PuLID_Flux_ll ComfyUI_PuLID_Flux_ll \
  && git clone --depth 1 https://github.com/rgthree/rgthree-comfy rgthree-comfy \
  && for d in */; do \
       if [ -f "$d/requirements.txt" ]; then \
