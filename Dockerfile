@@ -50,7 +50,15 @@ RUN pip install --no-cache-dir \
 # huggingface_hub version pin (compat with transformers 5.x)
 RUN pip install --no-cache-dir --upgrade 'huggingface_hub>=2.4,<3'
 
-# Sanity check — transformers imports cleanly
+# Restore torch 2.8 + cu128 — ComfyUI / PuLID requirements may have downgraded it to 2.2
+RUN pip install --no-cache-dir --force-reinstall --index-url https://download.pytorch.org/whl/cu128 \
+      torch==2.8.0 torchvision==0.23.0 torchaudio==2.8.0
+
+# numpy 2.x matches torch 2.8 ABI (torch compiled against NumPy 2.0 C-API)
+RUN pip install --no-cache-dir --upgrade 'numpy>=2.0,<2.3'
+
+# Sanity check — transformers imports cleanly AND torch is 2.8
+RUN python -c "import torch; assert torch.__version__.startswith('2.8'), torch.__version__; print('torch', torch.__version__)"
 RUN python -c "from transformers import CLIPTokenizer; print('transformers OK')"
 
 WORKDIR /app
