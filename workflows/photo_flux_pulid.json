@@ -66,9 +66,9 @@
     }
   },
   "23": {
-    "class_type": "ETN_LoadImageBase64",
+    "class_type": "LoadImage",
     "inputs": {
-      "image": "{FACE_B64}"
+      "image": "face.png"
     }
   },
   "30": {
