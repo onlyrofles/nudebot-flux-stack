@@ -1,9 +1,10 @@
 {
   "_meta": {
-    "description": "Flux-dev fp8 + PuLID face identity. Pilot workflow.",
+    "description": "Flux-dev fp8 + 2 LoRAs + PuLID face identity. Нюдсы preset workflow.",
     "placeholders": [
       "PROMPT",
       "NEGATIVE_PROMPT",
+      "FACE_B64",
       "SEED",
       "STEPS",
       "CFG",
@@ -32,6 +33,22 @@
       "vae_name": "ae.safetensors"
     }
   },
+  "15": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": ["10", 0],
+      "lora_name": "flux_uncensored.safetensors",
+      "strength_model": 0.85
+    }
+  },
+  "16": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": ["15", 0],
+      "lora_name": "flux_realism.safetensors",
+      "strength_model": 0.6
+    }
+  },
   "20": {
     "class_type": "PulidFluxModelLoader",
     "inputs": {
@@ -49,15 +66,15 @@
     }
   },
   "23": {
-    "class_type": "LoadImage",
+    "class_type": "ETN_LoadImageBase64",
     "inputs": {
-      "image": "face.png"
+      "image": "{FACE_B64}"
     }
   },
   "30": {
     "class_type": "ApplyPulidFlux",
     "inputs": {
-      "model": ["10", 0],
+      "model": ["16", 0],
       "pulid_flux": ["20", 0],
       "eva_clip": ["21", 0],
       "face_analysis": ["22", 0],

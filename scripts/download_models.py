@@ -1,8 +1,8 @@
 """
-Download Flux-dev + PuLID models to /runpod-volume at first boot.
+Download Flux-dev + PuLID + LoRAs to /runpod-volume at first boot.
 Skips files that already exist. Uses hf_transfer for multi-stream download.
 
-Total: ~20 GB.
+Total: ~21 GB.
 
   - unet/flux1-dev-fp8.safetensors             ~11.9 GB (Flux-dev fp8, Kijai repack)
   - clip/t5xxl_fp8_e4m3fn.safetensors          ~4.9 GB (Flux T5 text encoder, fp8)
@@ -11,6 +11,8 @@ Total: ~20 GB.
   - pulid/pulid_flux_v0.9.1.safetensors        ~1.1 GB (PuLID for Flux weights)
   - clip_vision/EVA02_CLIP_L_336_psz14_s6B.pt  ~1.4 GB (EVA-CLIP for PuLID)
   - insightface/models/antelopev2/*            ~360 MB (face recog for PuLID+ReActor)
+  - loras/flux_uncensored.safetensors          ~700 MB (NSFW general, kenerateai)
+  - loras/flux_realism.safetensors             ~650 MB (photorealism, XLabs-AI)
 """
 from __future__ import annotations
 
@@ -77,6 +79,22 @@ HF_FILES: list[tuple[str, str, str, str, int]] = [
         "QuanSun/EVA-CLIP",
         "EVA02_CLIP_L_336_psz14_s6B.pt",
         1_300_000_000,
+    ),
+    # NSFW uncensored Flux LoRA (general concept unlock)
+    (
+        "loras",
+        "flux_uncensored.safetensors",
+        "kenerateai/Flux-uncensored",
+        "lora.safetensors",
+        200_000_000,
+    ),
+    # Photorealism Flux LoRA (XLabs-AI, pushes amateur photo look)
+    (
+        "loras",
+        "flux_realism.safetensors",
+        "XLabs-AI/flux-RealismLora",
+        "lora.safetensors",
+        200_000_000,
     ),
 ]
 
