@@ -38,7 +38,7 @@
     "inputs": {
       "model": ["10", 0],
       "lora_name": "flux_uncensored.safetensors",
-      "strength_model": 0.65
+      "strength_model": 0.8
     }
   },
   "16": {
@@ -135,10 +135,28 @@
       "vae": ["12", 0]
     }
   },
+  "75": {
+    "class_type": "ReActorFaceSwap",
+    "inputs": {
+      "enabled": true,
+      "input_image": ["70", 0],
+      "source_image": ["23", 0],
+      "swap_model": "inswapper_128.onnx",
+      "facedetection": "retinaface_resnet50",
+      "face_restore_model": "none",
+      "face_restore_visibility": 1,
+      "codeformer_weight": 0.5,
+      "detect_gender_input": "no",
+      "detect_gender_source": "no",
+      "input_faces_index": "0",
+      "source_faces_index": "0",
+      "console_log_level": 1
+    }
+  },
   "80": {
     "class_type": "SaveImage",
     "inputs": {
-      "images": ["70", 0],
+      "images": ["75", 0],
       "filename_prefix": "nudebot_flux"
     }
   }

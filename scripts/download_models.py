@@ -13,6 +13,7 @@ Total: ~21 GB.
   - insightface/models/antelopev2/*            ~360 MB (face recog for PuLID+ReActor)
   - loras/flux_uncensored.safetensors          ~700 MB (NSFW general, kenerateai)
   - loras/flux_realism.safetensors             ~650 MB (photorealism, XLabs-AI)
+  - insightface/inswapper_128.onnx             ~554 MB (ReActor face-swap model)
 """
 from __future__ import annotations
 
@@ -95,6 +96,16 @@ HF_FILES: list[tuple[str, str, str, str, int]] = [
         "XLabs-AI/flux-RealismLora",
         "lora.safetensors",
         200_000_000,
+    ),
+    # ReActor face-swap model: swaps the reference face onto the generated
+    # face after sampling, pushing identity similarity to near-1:1.
+    # Mirror of InsightFace's inswapper_128; original repo was pulled.
+    (
+        "insightface",
+        "inswapper_128.onnx",
+        "ezioruan/inswapper_128.onnx",
+        "inswapper_128.onnx",
+        400_000_000,
     ),
 ]
 
