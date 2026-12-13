@@ -95,7 +95,7 @@
     "class_type": "CLIPTextEncode",
     "inputs": {
       "clip": ["11", 0],
-      "text": "cartoon, anime, illustration, painting, drawing, 3d, cgi, art, sketch, bad anatomy, bad hands, extra fingers, six fingers, seven fingers, four fingers, fused fingers, missing finger, deformed hand, mutated hand, long fingers, phone, smartphone, selfie stick, holding phone, arm raised, phone in frame, duck face, pursed lips, forehead wrinkles, blurry, low quality, text, watermark, {NEGATIVE_PROMPT}"
+      "text": "cartoon, anime, illustration, painting, drawing, 3d, cgi, art, sketch, bad anatomy, bad hands, extra fingers, six fingers, seven fingers, four fingers, fused fingers, missing finger, deformed hand, mutated hand, long fingers, phone, smartphone, selfie stick, holding phone, arm raised, phone in frame, duck face, pursed lips, forehead wrinkles, clothed, clothing, fabric, shirt, t-shirt, tank top, top, dress, bikini, lingerie, towel, bra, underwear, swimsuit, strap, hat, headband, blurry, low quality, text, watermark, {NEGATIVE_PROMPT}"
     }
   },
   "42": {
