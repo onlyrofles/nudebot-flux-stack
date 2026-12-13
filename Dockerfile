@@ -25,7 +25,7 @@ WORKDIR ${COMFY_HOME}/custom_nodes
 RUN git clone --depth 1 https://github.com/ltdrdata/ComfyUI-Manager ComfyUI-Manager \
  && git clone --depth 1 https://github.com/lldacing/ComfyUI_PuLID_Flux_ll ComfyUI_PuLID_Flux_ll \
  && git clone --depth 1 https://github.com/rgthree/rgthree-comfy rgthree-comfy \
- && git clone --depth 1 https://github.com/Gourieff/comfyui-reactor-node comfyui-reactor-node \
+ && git clone --depth 1 https://github.com/Gourieff/ComfyUI-ReActor ComfyUI-ReActor \
  && for d in */; do \
       if [ -f "$d/requirements.txt" ]; then \
         pip install -r "$d/requirements.txt" || true; \
